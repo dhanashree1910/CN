@@ -1,0 +1,121 @@
+1. Router IP Address Configuration
+Router	Interface	IP Address	Subnet Mask
+Router0	G0/0	192.168.1.254	255.255.255.0
+Router0	G0/1	10.0.0.1	255.255.255.252
+Router0	G0/2	10.0.0.10	255.255.255.252
+Router1	G0/0	192.168.2.254	255.255.255.0
+Router1	G0/1	10.0.0.2	255.255.255.252
+Router1	G0/2	10.0.0.5	255.255.255.252
+Router2	G0/0	192.168.3.254	255.255.255.0
+Router2	G0/1	10.0.0.6	255.255.255.252
+Router2	G0/2	10.0.0.9	255.255.255.252
+
+
+
+
+2. PC IP Configuration
+PC	IP Address	Subnet Mask	Default Gateway
+PC0	192.168.1.1	255.255.255.0	192.168.1.254
+PC1	192.168.2.1	255.255.255.0	192.168.2.254
+PC2	192.168.3.1	255.2155.255.0	192.168.3.254
+
+3. OSPF Network Configuration
+Router	Interface	Network Address	Wildcard Mask	Area
+Router0	G0/0	192.168.1.0	0.0.0.255	0
+Router0	G0/1	10.0.0.0	0.0.0.3	0
+Router0	G0/2	10.0.0.8	0.0.0.3	0
+Router1	G0/0	192.168.2.0	0.0.0.255	0
+Router1	G0/1	10.0.0.0	0.0.0.3	0
+Router1	G0/2	10.0.0.4	0.0.0.3	0
+Router2	G0/0	192.168.3.0	0.0.0.255	0
+Router2	G0/1	10.0.0.4	0.0.0.3	0
+Router2	G0/2	10.0.0.8	0.0.0.3	0
+
+
+
+
+
+1. RIP Configuration
+Router0
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+passive-interface gigabitEthernet 0/0
+exit
+end
+write memory
+
+
+Router1
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.2.0
+network 10.0.0.0
+passive-interface gigabitEthernet 0/0
+exit
+end
+write memory
+
+
+Router2
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.3.0
+network 10.0.0.0
+passive-interface gigabitEthernet 0/0
+exit
+end
+write memory
+
+
+RIP verification
+show ip protocols
+show ip route
+
+
+2. OSPF Configuration
+We use OSPF process ID 1 and Area 0.
+Router0
+enable
+configure terminal
+router ospf 1
+router-id 1.1.1.1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+network 10.0.0.8 0.0.0.3 area 0
+end
+write memory
+
+
+Router1
+enable
+configure terminal
+router ospf 1
+router-id 2.2.2.2
+network 192.168.2.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+network 10.0.0.4 0.0.0.3 area 0
+end
+write memory
+
+
+Router2
+enable
+configure terminal
+router ospf 1
+router-id 3.3.3.3
+network 192.168.3.0 0.0.0.255 area 0
+network 10.0.0.4 0.0.0.3 area 0
+network 10.0.0.8 0.0.0.3 area 0
+end
+write memory
